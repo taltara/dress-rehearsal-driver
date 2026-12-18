@@ -33,7 +33,7 @@
       const h = document.createElement("h2"); h.textContent = "Deleted"; document.body.append(h); }, 1000); };
     $("hold").onpointerup = () => clearTimeout(timer);
     $("count").onclick = () => { $("n").textContent = Number($("n").textContent) + 1; };
-    $("ask").onclick = () => { $("answer").textContent = confirm("Really delete?") ? "Answer: yes" : "Answer: no"; };
+    $("ask").onclick = () => { $("answer").textContent = confirm("Really delete?\nThis can't be undone.") ? "Answer: yes" : "Answer: no"; };
     $("broken").onclick = () => { fetch("/missing?token=secret"); console.error("load failed"); };
   </script>
 </body>

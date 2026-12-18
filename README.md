@@ -117,6 +117,11 @@ Paste this into the shared part of the briefs (fill in the path and the persona'
 The runner starts each persona (`drd start --persona P1 …`) before launching it, and resets nothing else: each
 `start` is a fresh, empty browser profile.
 
+Briefs that move between two named tabs without a URL (`{"cmd":"switch","to":"console"}`, then back to
+`"playbooq"`) work if the runner names the first tab and opens the second once before launching the persona:
+`drd start --persona P1 --tab playbooq …`, then
+`drd P1 '[{"cmd":"switch","to":"console","url":"…"},{"cmd":"switch","to":"playbooq"}]'`.
+
 ## Files
 
 `<out>/<persona>/actions.jsonl` has one line per action: step, time, tab, the action, how long it took, whether it

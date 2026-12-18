@@ -68,7 +68,7 @@ test("a toast on screen for 200 ms is still reported in messages", async () => {
 
 test("dialogs, console errors and failed requests are reported, without query strings", async () => {
   const no = await act("A", { cmd: "click", role: "button", name: "Ask" });
-  assert.ok(no.messages.includes('dialog: confirm "Really delete?" → dismissed'), JSON.stringify(no.messages));
+  assert.ok(no.messages.includes(`dialog: confirm "Really delete? This can't be undone." → dismissed`), JSON.stringify(no.messages));
   const yes = await act("A", { cmd: "click", role: "button", name: "Ask", dialog: "accept" });
   assert.ok(yes.messages.some((m) => m.includes("→ accepted")));
   assert.ok(yes.changed.some((l) => l.includes("Answer: yes")));
@@ -147,5 +147,13 @@ test("stop closes one persona; quit closes one from inside", async () => {
   const gone = await act("A", { cmd: "look" });
   assert.equal(gone.ok, false);
   assert.match(gone.error, /no persona "A"/);
-  assert.equal((await drd("stop", "--persona", "B")).ok ?? true, true);
+  assert.equal((await drd("stop", "--persona", "B")).ok, true);
+});
+
+test("replay works after the whole server has stopped", async () => {
+  assert.equal((await drd("stop")).ok, true);
+  const rep = await drd("replay", "--persona", "C", "--until", "3", "--out", out);
+  assert.equal(rep.ok, true, JSON.stringify(rep));
+  assert.match(rep.page, /Stored: Replayed/);
+  assert.match(rep.page, /Count: 0/);
 });

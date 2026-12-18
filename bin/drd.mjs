@@ -118,7 +118,7 @@ async function main() {
 
   if (cmd === "replay") {
     const until = opt("until"), persona = opt("persona");
-    const res = await call(await connected(), "/replay", {
+    const res = await call(await ensureServer(), "/replay", {
       persona, until: until === undefined ? undefined : Number(until), as: opt("as"),
       out: resolve(opt("out", "drd-out")),
     });

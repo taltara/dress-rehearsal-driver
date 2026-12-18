@@ -68,6 +68,7 @@ Every action is a JSON object with `cmd`:
 | `{"cmd":"wait","ms":3000}` | wait, up to 15 s |
 | `{"cmd":"switch","to":"console","url":"…"}` | go to a named tab; the first switch to a new name opens it (at `url` if given). Other tabs keep their state |
 | `{"cmd":"shot","name":"F1-code","full":true}` | screenshot to `<out>/<persona>/F1-code.png`; `full` = the whole page, not just the screen |
+| `{"cmd":"report","data":{…}}` | save the persona's final report as `<out>/<persona>/report.json` |
 | `{"cmd":"quit"}` | close this persona |
 
 Any action can also take `"full":true` (except `shot`, where it means full page) to get the whole page back instead

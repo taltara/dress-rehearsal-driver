@@ -142,6 +142,13 @@ test("requests without the token are refused", async () => {
   assert.equal(res.status, 401);
 });
 
+test("report saves the persona's JSON next to its log", async () => {
+  const r = await act("B", { cmd: "report", data: { persona: "B", findings: [{ title: "x" }] } });
+  assert.equal(r.ok, true);
+  assert.deepEqual(JSON.parse(readFileSync(join(out, "B", "report.json"), "utf8")).findings[0].title, "x");
+  assert.equal((await act("B", { cmd: "report" })).ok, false);
+});
+
 test("stop closes one persona; quit closes one from inside", async () => {
   assert.equal((await act("A", { cmd: "quit" })).bye, true);
   const gone = await act("A", { cmd: "look" });

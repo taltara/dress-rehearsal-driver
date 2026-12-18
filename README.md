@@ -21,7 +21,7 @@ What it does for a run:
 Needs Node 20 or later.
 
 ```sh
-git clone <this repo> dress-rehearsal-driver
+git clone https://github.com/taltara/dress-rehearsal-driver
 cd dress-rehearsal-driver
 npm install
 npx playwright install chromium   # skip if Playwright 1.63's Chromium is already installed

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Test shop</title></head>
+<body>
+  <h1>Test shop</h1>
+  <p>Stored: <span id="stored">none</span></p>
+  <label>Name <input id="name"></label>
+  <button id="save">Save name</button>
+  <button id="flash">Flash</button>
+  <button id="hold">Hold to delete</button>
+  <p>Count: <span id="n">0</span></p>
+  <button id="count">Add one</button>
+  <button id="ask">Ask</button>
+  <p id="answer"></p>
+  <button id="broken">Load missing</button>
+  <a href="/page2.html">Next page</a>
+  <div id="toasts"></div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    $("stored").textContent = localStorage.getItem("name") || "none";
+    $("save").onclick = () => { localStorage.setItem("name", $("name").value); $("stored").textContent = $("name").value; };
+    // A toast that is on screen for only 200 ms.
+    $("flash").onclick = () => {
+      const t = document.createElement("div");
+      t.setAttribute("role", "status");
+      t.textContent = "Saved for a moment";
+      $("toasts").append(t);
+      setTimeout(() => t.remove(), 200);
+    };
+    // Hold-to-confirm: 1 s of pointer down.
+    let timer;
+    $("hold").onpointerdown = () => { timer = setTimeout(() => {
+      const h = document.createElement("h2"); h.textContent = "Deleted"; document.body.append(h); }, 1000); };
+    $("hold").onpointerup = () => clearTimeout(timer);
+    $("count").onclick = () => { $("n").textContent = Number($("n").textContent) + 1; };
+    $("ask").onclick = () => { $("answer").textContent = confirm("Really delete?") ? "Answer: yes" : "Answer: no"; };
+    $("broken").onclick = () => { fetch("/missing?token=secret"); console.error("load failed"); };
+  </script>
+</body>
+</html>

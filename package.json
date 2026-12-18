@@ -1,0 +1,13 @@
+{
+  "name": "dress-rehearsal-driver",
+  "version": "0.1.0",
+  "description": "A browser driver for simulated-user personas: one shell command per action, compact change-only results, a message log and replayable action logs. Companion to the dress-rehearsal agent skill.",
+  "type": "module",
+  "bin": { "drd": "bin/drd.mjs" },
+  "files": ["bin", "lib", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test test/drd.test.mjs" },
+  "engines": { "node": ">=20" },
+  "author": "Tal Tarablus",
+  "license": "MIT",
+  "dependencies": { "playwright": "1.63.0" }
+}

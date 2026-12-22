@@ -14,11 +14,13 @@
   <p id="answer"></p>
   <button id="broken">Load missing</button>
   <a href="/page2.html">Next page</a>
+  <p>Resized: <span id="resized">0</span></p>
   <div id="toasts"></div>
   <script>
     const $ = (id) => document.getElementById(id);
     $("stored").textContent = localStorage.getItem("name") || "none";
     $("save").onclick = () => { localStorage.setItem("name", $("name").value); $("stored").textContent = $("name").value; };
+    addEventListener("resize", () => { $("resized").textContent = Number($("resized").textContent) + 1; });
     // A toast that is on screen for only 200 ms.
     $("flash").onclick = () => {
       const t = document.createElement("div");

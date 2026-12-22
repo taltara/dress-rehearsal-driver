@@ -75,6 +75,10 @@ Any action can also take `"full":true` (except `shot`, where it means full page)
 of the changes, and `"dialog":"accept"` to accept a confirm or prompt it triggers. Otherwise confirms and prompts
 are dismissed, alerts accepted, and either way reported.
 
+Two more fields record what the persona thinks, for the log and for anyone watching: `"expect":"My games refresh"` on an
+important press says what they think will happen (it comes back as `you expected:`, next to what did), and
+`"surprise":"It only said linked"` on their next action says how it turned out differently. Neither changes the action.
+
 ## What comes back
 
 ```
@@ -113,7 +117,8 @@ Paste this into the shared part of the briefs (fill in the path and the persona'
 > (or `"label"` / `"text"`, plus `"nth":0` if several match), `fill` (with `"value"`), `select`, `type`, `press`,
 > `hold` (with `"ms"`), `scroll` (`"dy"`), `reload`, `back`, `wait` (`"ms"`), `switch` (`"to"` a tab name),
 > `shot` (`"name"`, for evidence). Send several in one call as a JSON list when you already know the next steps.
-> Note the step number (`#12`) of anything you report.
+> Before a press that matters, add `"expect"`: what you think will happen. If something else happens, say so with
+> `"surprise"` on your next action. Note the step number (`#12`) of anything you report.
 
 The runner starts each persona (`drd start --persona P1 …`) before launching it, and resets nothing else: each
 `start` is a fresh, empty browser profile.
@@ -128,6 +133,7 @@ Briefs that move between two named tabs without a URL (`{"cmd":"switch","to":"co
 `<out>/<persona>/actions.jsonl` has one line per action: step, time, tab, the action, how long it took, whether it
 worked, the URL and the messages. It holds what personas typed (test data only) and the URLs they visited, so keep it
 with the run, not in a public place. `session.json` keeps the start options for replay; screenshots sit next to them.
+`live.png` is a small picture of the persona's screen, replaced after each action, so a viewer can follow the run.
 
 ## Security
 

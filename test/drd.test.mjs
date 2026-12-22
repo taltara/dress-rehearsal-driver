@@ -136,6 +136,32 @@ test("the action log records every step, and replay reproduces the state", async
   assert.ok(more.changed.some((l) => l.includes("Count: 2")));
 });
 
+test("what the persona expects is logged and handed back, and never used to find the element", async () => {
+  await startPersona("E");
+  const [, save, miss] = await act("E", [
+    { cmd: "goto", url: base },
+    { cmd: "click", role: "button", name: "Save name", expect: "My name is kept" },
+    { cmd: "click", role: "button", name: "Nowhere", expect: "Something else", surprise: "Nothing told me it saved" },
+  ]);
+  assert.equal(save.expected, "My name is kept");
+  assert.equal(miss.ok, false);
+  assert.ok(!miss.error.includes("Something else") && !miss.error.includes("Nothing told me"), miss.error);
+  const log = readFileSync(join(out, "E", "actions.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+  assert.equal(log[1].action.expect, "My name is kept");
+  assert.equal(log[2].action.surprise, "Nothing told me it saved");
+});
+
+test("each action leaves a small picture of the screen, without the page noticing", async () => {
+  await startPersona("L", "--viewport", "375x812", "--mobile");
+  await act("L", [{ cmd: "goto", url: base }, { cmd: "look" }]);
+  const png = readFileSync(join(out, "L", "live.png"));
+  assert.equal(png.toString("latin1", 1, 4), "PNG");
+  assert.ok(png.readUInt32BE(16) <= 400, `width ${png.readUInt32BE(16)}`);
+  assert.ok(png.length < 300_000, `${png.length} bytes`);
+  const look = await act("L", { cmd: "look" });
+  assert.match(look.page, /Resized: 0/);
+});
+
 test("requests without the token are refused", async () => {
   const { port } = JSON.parse(readFileSync(join(work, "state", "state.json"), "utf8"));
   const res = await fetch(`http://127.0.0.1:${port}/ping`);

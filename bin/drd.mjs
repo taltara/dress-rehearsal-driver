@@ -71,6 +71,7 @@ function render(r, prev) {
   if (r.bye) out.push("closed");
   if (r.bye || r.url === undefined) return out.join("\n");
   if (r.saved) out.push(`saved: ${r.saved}`);
+  if (r.expected) out.push(`you expected: ${r.expected}`);
   if (!prev || r.url !== prev.url) out.push(`url: ${r.url}`);
   if (r.tab && (!prev || r.tab !== prev.tab)) out.push(`tab: ${r.tab} (tabs: ${r.tabs.join(", ")})`);
   if (r.focused && !r._mid) out.push(`focused: ${r.focused}`);
